@@ -112,7 +112,7 @@ function Navbar({ onConsult }: { onConsult: () => void }) {
     <nav className={`navbar${scrolled ? " scrolled" : ""}`}>
       <div className="wrap nav-inner">
         <a href="#home" className="nav-logo" onClick={() => handleNavClick("home")}>
-          <span className="nav-mark">U</span>
+          <img src={img("logo-unesco.jpg")} alt="UNESCO" className="nav-mark-img" />
           <span className="nav-txt">
             UNESCO × SKHG
             <small>Số hóa gia phả dòng họ Việt Nam</small>
@@ -384,15 +384,12 @@ function Footer() {
           <div className="foot-brand">
             <div className="foot-logo">UNESCO × Sáng Kiến Hưng Gia</div>
             <p>Trung tâm UNESCO Nghiên cứu Văn hóa các Dòng họ Việt Nam đồng hành cùng Sáng Kiến Hưng Gia trong sứ mệnh số hóa gia phả và bảo tồn di sản dòng họ Việt.</p>
-            <div className="legal-note">
-              <b>Lưu ý pháp lý:</b> Trung tâm UNESCO Nghiên cứu Văn hóa các Dòng họ Việt Nam là tổ chức thành viên mạng lưới UNESCO, hoạt động độc lập theo quy định pháp luật Việt Nam.
-            </div>
           </div>
           <div className="foot-col">
             <h5>Liên hệ</h5>
             <div><i className="fa-solid fa-phone" style={{ width: 16, marginRight: 6 }} /> 0988 745 028</div>
-            <div><i className="fa-solid fa-envelope" style={{ width: 16, marginRight: 6 }} /> info@sangtienhugia.vn</div>
-            <div><i className="fa-solid fa-location-dot" style={{ width: 16, marginRight: 6 }} /> Hà Nội, Việt Nam</div>
+            <div><i className="fa-solid fa-envelope" style={{ width: 16, marginRight: 6 }} /> sangkienhunggia@gmail.com</div>
+            <div><i className="fa-solid fa-location-dot" style={{ width: 16, marginRight: 6 }} /> 143 Phạm Văn Đồng, TDP Cáo Đỉnh 4, Xuân Đỉnh, TP. Hà Nội</div>
           </div>
           <div className="foot-col">
             <h5>Điều hướng</h5>

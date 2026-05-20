@@ -63,11 +63,9 @@ img { max-width: 100%; display: block; }
 .navbar.scrolled { box-shadow: 0 6px 22px -12px rgba(12,47,87,.3); }
 .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
 .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-.nav-mark {
-  width: 38px; height: 38px; border-radius: 9px; flex-shrink: 0;
-  background: linear-gradient(150deg, var(--unesco), var(--unesco-deep)); color: #fff;
-  display: flex; align-items: center; justify-content: center; font-weight: 700;
-  font-family: 'Be Vietnam Pro', sans-serif; font-size: 1.3rem;
+.nav-mark-img {
+  width: 44px; height: 44px; border-radius: 8px; flex-shrink: 0;
+  object-fit: cover; display: block;
 }
 .nav-txt { font-weight: 700; color: var(--unesco-deep); font-size: .92rem; line-height: 1.15; }
 .nav-txt small { display: block; font-weight: 400; font-size: .64rem; color: var(--ink-soft); }
