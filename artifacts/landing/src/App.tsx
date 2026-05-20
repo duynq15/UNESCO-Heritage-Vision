@@ -51,7 +51,7 @@ function Modal({ open, onClose }: { open: boolean; onClose: () => void }) {
         <button className="modal-close" onClick={onClose} aria-label="Đóng">×</button>
         <div className="modal-icon"><i className="fa-solid fa-paper-plane" /></div>
         <h3>Đăng Ký Tư Vấn Miễn Phí</h3>
-        <p className="modal-sub">Chuyên gia Nguyễn Văn Thịnh sẽ tư vấn trực tiếp — hoàn toàn miễn phí và không ràng buộc.</p>
+        <p className="modal-sub">Tư vấn trực tiếp — hoàn toàn miễn phí.</p>
         <form onSubmit={submit} noValidate>
           <div className="modal-form-row">
             <div className="field">
@@ -195,9 +195,9 @@ function HotBar() {
 
 /* ===== COOP ===== */
 const coopCards = [
-  { img: "anh1.jpg", cap: "Sáng 29/3, sân golf Tân Sơn Nhất — Bác Thịnh và đội hình làm việc với Chủ tịch Hội đồng Họ Dương Việt Nam, Chủ tịch Sacombank Dương Công Minh.", delay: "" },
-  { img: "anh2.jpg", cap: "Chuyên gia Nguyễn Văn Thịnh — Giám đốc Trung tâm UNESCO Nghiên cứu Văn hóa các Dòng họ Việt Nam.", delay: " d1" },
-  { img: "anh4.jpg", cap: "Sáng 3/4/2026 — Giám đốc Trung tâm UNESCO Nguyễn Văn Thịnh và Giám đốc SKHG trao Gia Phả tới đại diện họ Nguyễn Sĩ Thượng Đáp Nam Sách.", delay: " d2" },
+  { img: "anh1unc.jpg", cap: "Sáng 29/3, sân golf Tân Sơn Nhất — Bác Thịnh và đội hình làm việc với Chủ tịch Hội đồng Họ Dương Việt Nam, Chủ tịch Sacombank Dương Công Minh.", delay: "" },
+  { img: "anh2unc.jpg", cap: "Chuyên gia Nguyễn Văn Thịnh — Giám đốc Trung tâm UNESCO Nghiên cứu Văn hóa các Dòng họ Việt Nam.", delay: " d1" },
+  { img: "anh3unc.jpg", cap: "Sáng 3/4/2026 — Giám đốc Trung tâm UNESCO Nguyễn Văn Thịnh và Giám đốc SKHG trao Gia Phả tới đại diện họ Nguyễn Sĩ Thượng Đáp Nam Sách.", delay: " d2" },
 ];
 
 function Coop() {
@@ -245,9 +245,9 @@ function Call() {
 
 /* ===== CLANS ===== */
 const clanData = [
-  { letter: "P", img: "anh2.jpg", name: "Họ Phạm", desc: "Số hóa hơn 2.000 hồ sơ thành viên với cây gia phả đa nhánh phức tạp.", delay: "" },
-  { letter: "N", img: "anh3.png", name: "Họ Nguyễn", desc: "Họ Nguyễn của Chủ tịch Taxi Én Vàng tiên phong chuyển đổi số gia phả hiện đại hóa dòng họ.", delay: " d1" },
-  { letter: "T", img: "anh4.jpg", name: "Họ Tô", desc: "Câu lạc bộ Doanh Nghiệp Họ Tô Việt Nam giao lưu, trao đổi về chuyển đổi số gia phả.", delay: " d2" },
+  { img: "anh4pham.jpg", name: "Họ Phạm", desc: "Số hóa hơn 2.000 hồ sơ thành viên với cây gia phả đa nhánh phức tạp.", delay: "" },
+  { img: "anh5nguyen.jpg", name: "Họ Nguyễn", desc: "Họ Nguyễn - Hải Phòng của Chủ tịch Taxi Én Vàng tiên phong chuyển đổi số gia phả hiện đại hóa dòng họ.", delay: " d1" },
+  { img: "anh6to.jpg", name: "Họ Tô", desc: "Câu lạc bộ Doanh Nghiệp Họ Tô Việt Nam giao lưu, trao đổi về chuyển đổi số gia phả.", delay: " d2" },
 ];
 
 function Clans() {
@@ -264,7 +264,6 @@ function Clans() {
             <div key={i} className={`clan-card reveal${c.delay}`}>
               <div className="clan-photo">
                 <img src={img(c.img)} alt={c.name} />
-                <div className="clan-seal">{c.letter}</div>
               </div>
               <div className="clan-body">
                 <h3>{c.name}</h3>
@@ -336,7 +335,7 @@ function FormSection() {
           <div className="form-plane"><i className="fa-solid fa-paper-plane" /></div>
           <h2>Đăng Ký Tư Vấn Cùng</h2>
           <p className="form-expert">Chuyên gia Nguyễn Văn Thịnh</p>
-          <p className="form-sub">Tư vấn trực tiếp — hoàn toàn miễn phí và không ràng buộc.</p>
+          <p className="form-sub">Tư vấn trực tiếp — hoàn toàn miễn phí.</p>
           <form onSubmit={submit} noValidate>
             <div className="form-row">
               <div className="field">
