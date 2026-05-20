@@ -36,10 +36,11 @@ function Modal({ open, onClose }: { open: boolean; onClose: () => void }) {
     e.preventDefault();
     const name = nameRef.current?.value.trim();
     const phone = phoneRef.current?.value.trim();
-    if (!name) { nameRef.current!.style.borderColor = "#c0473a"; return; }
-    if (!phone) { phoneRef.current!.style.borderColor = "#c0473a"; return; }
+    if (!name) { nameRef.current!.classList.add("err"); return; }
+    else nameRef.current!.classList.remove("err");
+    if (!phone) { phoneRef.current!.classList.add("err"); return; }
+    else phoneRef.current!.classList.remove("err");
     setSent(true);
-    setTimeout(onClose, 2800);
   }
 
   if (!open) return null;
@@ -49,33 +50,37 @@ function Modal({ open, onClose }: { open: boolean; onClose: () => void }) {
       <div className="modal-box" role="dialog" aria-modal="true">
         <button className="modal-close" onClick={onClose} aria-label="Đóng">×</button>
         <div className="modal-icon"><i className="fa-solid fa-paper-plane" /></div>
-        <h3>Đăng ký Tư vấn</h3>
-        <p className="modal-sub">Chuyên gia Nguyễn Văn Thịnh sẽ liên hệ với bạn trong 24 giờ</p>
+        <h3>Đăng Ký Tư Vấn Miễn Phí</h3>
+        <p className="modal-sub">Chuyên gia Nguyễn Văn Thịnh sẽ tư vấn trực tiếp — hoàn toàn miễn phí và không ràng buộc.</p>
         <form onSubmit={submit} noValidate>
           <div className="modal-form-row">
             <div className="field">
-              <label>Họ và tên</label>
-              <input ref={nameRef} type="text" placeholder="Nguyễn Văn A" required onChange={() => { if (nameRef.current) nameRef.current.style.borderColor = ""; }} />
+              <label>Họ và tên *</label>
+              <input ref={nameRef} type="text" placeholder="Nguyễn Văn A" required onChange={() => nameRef.current?.classList.remove("err")} />
             </div>
             <div className="field">
-              <label>Số điện thoại</label>
-              <input ref={phoneRef} type="tel" placeholder="09xx xxx xxx" required onChange={() => { if (phoneRef.current) phoneRef.current.style.borderColor = ""; }} />
+              <label>Số điện thoại *</label>
+              <input ref={phoneRef} type="tel" placeholder="09xx xxx xxx" required onChange={() => phoneRef.current?.classList.remove("err")} />
             </div>
           </div>
           <div className="field">
             <label>Dòng họ</label>
-            <input type="text" placeholder="Ví dụ: Dòng họ Nguyễn, Trần..." />
+            <input type="text" placeholder="Ví dụ: Dòng họ Nguyễn, Trần, Lê..." />
+          </div>
+          <div className="field">
+            <label>Địa chỉ / Tỉnh thành</label>
+            <input type="text" placeholder="Hà Nội, TP.HCM, Đà Nẵng..." />
           </div>
           <div className="field">
             <label>Nội dung cần tư vấn</label>
-            <textarea rows={3} placeholder="Bạn muốn hỏi về dịch vụ số hóa gia phả, giá cả, quy trình..." />
+            <textarea rows={3} placeholder="Bạn muốn hỏi về dịch vụ số hóa gia phả, giá cả, quy trình thực hiện..." />
           </div>
-          <button type="submit" className="btn btn-solid" style={{ width: "100%", justifyContent: "center", fontSize: ".95rem", padding: "14px" }} disabled={sent}>
-            <i className="fa-solid fa-paper-plane" /> {sent ? "Đã gửi!" : "Gửi đăng ký tư vấn"}
+          <button type="submit" className="btn btn-gold" style={{ width: "100%", justifyContent: "center", fontSize: ".95rem", padding: "14px" }} disabled={sent}>
+            <i className="fa-solid fa-paper-plane" /> {sent ? "Đã gửi thành công!" : "Gửi đăng ký tư vấn"}
           </button>
-          {sent && <div className="modal-ok show">✅ Cảm ơn bạn! Chuyên gia sẽ liên hệ với bạn sớm nhất.</div>}
+          {sent && <div className="modal-ok show">✅ Cảm ơn bạn đã đăng ký! Chuyên gia Nguyễn Văn Thịnh sẽ liên hệ trong 24 giờ làm việc.</div>}
           <p style={{ textAlign: "center", fontSize: ".76rem", color: "var(--ink-soft)", marginTop: "12px" }}>
-            Thông tin của bạn được bảo mật tuyệt đối
+            🔒 Thông tin của bạn được bảo mật tuyệt đối theo chính sách bảo mật UNESCO.
           </p>
         </form>
       </div>
@@ -166,10 +171,6 @@ function Hero({ onConsult }: { onConsult: () => void }) {
                 <div className="ro">Giám đốc Trung tâm UNESCO Nghiên cứu Văn hóa các Dòng họ Việt Nam</div>
               </div>
             </div>
-            <div className="hero-seal">
-              <span className="u">U</span>
-              <span className="t">UNESCO<br />Partner</span>
-            </div>
           </div>
         </div>
       </div>
@@ -244,9 +245,9 @@ function Call() {
 
 /* ===== CLANS ===== */
 const clanData = [
-  { letter: "N", img: "anh2.jpg", name: "Họ Nguyễn", desc: "Một trong những dòng họ lớn nhất Việt Nam, với gia phả trải dài hơn 500 năm lịch sử, đã được số hóa toàn bộ và lưu giữ an toàn trên nền tảng hiện đại.", delay: "" },
-  { letter: "T", img: "anh3.png", name: "Họ Trần", desc: "Dòng họ Trần với bề dày lịch sử gắn liền với các triều đại phong kiến Việt Nam, nay đã hoàn thành chuyển đổi số gia phả với hàng ngàn trang tư liệu quý.", delay: " d1" },
-  { letter: "L", img: "anh4.jpg", name: "Họ Lê", desc: "Họ Lê — một trong tứ đại gia tộc của Việt Nam — đã tin tưởng giao phó gia phả hàng nghìn thành viên cho hệ thống số hóa của Sáng Kiến Hưng Gia.", delay: " d2" },
+  { letter: "P", img: "anh2.jpg", name: "Họ Phạm", desc: "Số hóa hơn 2.000 hồ sơ thành viên với cây gia phả đa nhánh phức tạp.", delay: "" },
+  { letter: "N", img: "anh3.png", name: "Họ Nguyễn", desc: "Họ Nguyễn của Chủ tịch Taxi Én Vàng tiên phong chuyển đổi số gia phả hiện đại hóa dòng họ.", delay: " d1" },
+  { letter: "T", img: "anh4.jpg", name: "Họ Tô", desc: "Câu lạc bộ Doanh Nghiệp Họ Tô Việt Nam giao lưu, trao đổi về chuyển đổi số gia phả.", delay: " d2" },
 ];
 
 function Clans() {
@@ -333,8 +334,9 @@ function FormSection() {
       <div className="wrap">
         <div className="form-card reveal">
           <div className="form-plane"><i className="fa-solid fa-paper-plane" /></div>
-          <h2>Đăng Ký Tư Vấn Miễn Phí</h2>
-          <p className="form-sub">Chuyên gia Nguyễn Văn Thịnh sẽ tư vấn trực tiếp — hoàn toàn miễn phí và không ràng buộc.</p>
+          <h2>Đăng Ký Tư Vấn Cùng</h2>
+          <p className="form-expert">Chuyên gia Nguyễn Văn Thịnh</p>
+          <p className="form-sub">Tư vấn trực tiếp — hoàn toàn miễn phí và không ràng buộc.</p>
           <form onSubmit={submit} noValidate>
             <div className="form-row">
               <div className="field">
