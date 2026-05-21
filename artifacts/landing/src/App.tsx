@@ -16,6 +16,30 @@ function useReveal() {
   }, []);
 }
 
+/* ===== SLIDESHOW ===== */
+function Slideshow({ images, alt }: { images: string[]; alt: string }) {
+  const [idx, setIdx] = useState(0);
+  useEffect(() => {
+    if (images.length <= 1) return;
+    const t = setInterval(() => setIdx((i) => (i + 1) % images.length), 3200);
+    return () => clearInterval(t);
+  }, [images.length]);
+  return (
+    <div className="slideshow">
+      {images.map((src, i) => (
+        <img key={src} src={img(src)} alt={alt} className={i === idx ? "slide active" : "slide"} />
+      ))}
+      {images.length > 1 && (
+        <div className="slide-dots">
+          {images.map((_, i) => (
+            <button key={i} className={i === idx ? "sd active" : "sd"} onClick={() => setIdx(i)} />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 /* ===== MODAL ===== */
 function Modal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [sent, setSent] = useState(false);
@@ -50,8 +74,7 @@ function Modal({ open, onClose }: { open: boolean; onClose: () => void }) {
       <div className="modal-box" role="dialog" aria-modal="true">
         <button className="modal-close" onClick={onClose} aria-label="Đóng">×</button>
         <div className="modal-icon"><i className="fa-solid fa-paper-plane" /></div>
-        <h3>Đăng Ký Tư Vấn Miễn Phí</h3>
-        <p className="modal-sub">Tư vấn trực tiếp — hoàn toàn miễn phí.</p>
+        <h3>Đăng ký trao đổi</h3>
         <form onSubmit={submit} noValidate>
           <div className="modal-form-row">
             <div className="field">
@@ -65,23 +88,16 @@ function Modal({ open, onClose }: { open: boolean; onClose: () => void }) {
           </div>
           <div className="field">
             <label>Dòng họ</label>
-            <input type="text" placeholder="Ví dụ: Dòng họ Nguyễn, Trần, Lê..." />
+            <input type="text" placeholder="Ví dụ: Dòng họ Phạm Đắc" />
           </div>
           <div className="field">
             <label>Địa chỉ / Tỉnh thành</label>
-            <input type="text" placeholder="Hà Nội, TP.HCM, Đà Nẵng..." />
-          </div>
-          <div className="field">
-            <label>Nội dung cần tư vấn</label>
-            <textarea rows={3} placeholder="Bạn muốn hỏi về dịch vụ số hóa gia phả, giá cả, quy trình thực hiện..." />
+            <input type="text" placeholder="Ví dụ: Xuân Trạch - Đông Anh - Hà Nội" />
           </div>
           <button type="submit" className="btn btn-gold" style={{ width: "100%", justifyContent: "center", fontSize: ".95rem", padding: "14px" }} disabled={sent}>
-            <i className="fa-solid fa-paper-plane" /> {sent ? "Đã gửi thành công!" : "Gửi đăng ký tư vấn"}
+            <i className="fa-solid fa-paper-plane" /> {sent ? "Đã gửi thành công!" : "Gửi đăng ký trao đổi"}
           </button>
-          {sent && <div className="modal-ok show">✅ Cảm ơn bạn đã đăng ký! Chuyên gia Nguyễn Văn Thịnh sẽ liên hệ trong 24 giờ làm việc.</div>}
-          <p style={{ textAlign: "center", fontSize: ".76rem", color: "var(--ink-soft)", marginTop: "12px" }}>
-            🔒 Thông tin của bạn được bảo mật tuyệt đối theo chính sách bảo mật UNESCO.
-          </p>
+          {sent && <div className="modal-ok show">✅ Cảm ơn bạn đã đăng ký! Chuyên gia sẽ liên hệ trong 24 giờ làm việc.</div>}
         </form>
       </div>
     </div>
@@ -114,8 +130,8 @@ function Navbar({ onConsult }: { onConsult: () => void }) {
         <a href="#home" className="nav-logo" onClick={() => handleNavClick("home")}>
           <img src={img("logo-unesco.jpg")} alt="UNESCO" className="nav-mark-img" />
           <span className="nav-txt">
-            UNESCO × SKHG
-            <small>Số hóa gia phả dòng họ Việt Nam</small>
+            Gia Phả Hưng Gia
+            <small>chuyển đổi số vì cộng đồng</small>
           </span>
         </a>
         <button className="nav-toggle" onClick={() => setNavOpen(!navOpen)} aria-label="Menu">
@@ -142,21 +158,21 @@ function Hero({ onConsult }: { onConsult: () => void }) {
           <div className="hero-text reveal in">
             <div className="hero-badge">
               <span className="dot" />
-              <span>Đồng hành cùng Trung tâm UNESCO</span>
+              <span>Thành viên TT Unesco NC Văn Hoá Các Dòng Họ VN</span>
             </div>
             <h1>
-              UNESCO Số hóa Gia phả<br />
-              <span className="blue">Dòng họ Việt Nam</span>
+              Chuyển Đổi Số Gia Phả<br />
+              <span className="blue">Hiện Đại Hoá Dòng Họ</span>
             </h1>
             <div className="h1-underline" />
             <div className="tagline">"Bảo tồn cội nguồn — Truyền thừa huyết thống"</div>
             <p className="lead">
-              Sứ mệnh lưu giữ lịch sử hàng trăm năm của các dòng họ Việt Nam qua nền tảng
-              số hóa hiện đại — an toàn và bảo mật, cùng Sáng Kiến Hưng Gia đồng hành.
+              Chuyển đổi số gia phả, sinh hoạt dòng họ<br />
+              Gìn giữ và phát huy giá trị văn hoá Việt Nam
             </p>
             <div className="hero-actions">
               <button className="btn btn-solid" onClick={() => document.getElementById("form")?.scrollIntoView({ behavior: "smooth" })}>
-                Đăng ký tư vấn miễn phí
+                Đăng ký hẹn trao đổi
               </button>
               <a href="tel:+84988745028" className="btn btn-outline">
                 <i className="fa-solid fa-phone" /> 0988 745 028
@@ -165,10 +181,13 @@ function Hero({ onConsult }: { onConsult: () => void }) {
           </div>
           <div className="hero-photo reveal in d1">
             <div className="photo-frame">
-              <img src={img("anh1.jpg")} alt="Chuyên gia Nguyễn Văn Thịnh" />
+              <a href="https://youtu.be/d4xpHVJmSLE?si=WzluXrjmfwD5bkIT" target="_blank" rel="noopener noreferrer" className="photo-yt-link">
+                <img src={img("anh1UNCXT.webp")} alt="Giám đốc Nguyễn Văn Thịnh" />
+                <div className="yt-play-badge"><i className="fa-brands fa-youtube" /></div>
+              </a>
               <div className="photo-caption">
-                <div className="nm">Chuyên gia Nguyễn Văn Thịnh</div>
-                <div className="ro">Giám đốc Trung tâm UNESCO Nghiên cứu Văn hóa các Dòng họ Việt Nam</div>
+                <div className="nm">Giám đốc Nguyễn Văn Thịnh</div>
+                <div className="ro">Trung tâm UNESCO Nghiên cứu Văn hóa các Dòng họ Việt Nam</div>
               </div>
             </div>
           </div>
@@ -197,7 +216,7 @@ function HotBar() {
 const coopCards = [
   { img: "anh1unc.jpg", cap: "Sáng 29/3, sân golf Tân Sơn Nhất — Bác Thịnh và đội hình làm việc với Chủ tịch Hội đồng Họ Dương Việt Nam, Chủ tịch Sacombank Dương Công Minh.", delay: "" },
   { img: "anh2unc.jpg", cap: "Chuyên gia Nguyễn Văn Thịnh — Giám đốc Trung tâm UNESCO Nghiên cứu Văn hóa các Dòng họ Việt Nam.", delay: " d1" },
-  { img: "anh3unc.jpg", cap: "Sáng 3/4/2026 — Giám đốc Trung tâm UNESCO Nguyễn Văn Thịnh và Giám đốc SKHG trao Gia Phả tới đại diện họ Nguyễn Sĩ Thượng Đáp Nam Sách.", delay: " d2" },
+  { img: "anh2XTTMUNC.jpg", cap: "Giám đốc Trung tâm UNESCO NCVH Các Dòng Họ VN cùng cộng đồng doanh nhân họ Nguyễn tiên phong chuyển đổi số gia phả.", delay: " d2" },
 ];
 
 function Coop() {
@@ -205,10 +224,9 @@ function Coop() {
     <section className="section coop" id="coop">
       <div className="wrap">
         <div className="section-head reveal">
-          <span className="eyebrow">Câu chuyện hợp tác</span>
-          <h2>UNESCO chọn Sáng Kiến Hưng Gia</h2>
-          <p>Sự hợp tác chiến lược giữa Trung tâm UNESCO và Sáng Kiến Hưng Gia mang đến
-            một giải pháp số hóa gia phả toàn diện — kết hợp giữa sự bảo trợ uy tín và công nghệ tiên tiến.</p>
+          <span className="eyebrow">Câu chuyện thành công</span>
+          <h2>Unesco triển khai Gia Phả Hưng Gia</h2>
+          <p>Sáng 3/4/2026 — Giám đốc Trung tâm UNESCO Nguyễn Văn Thịnh và Giám đốc SKHG trao Gia Phả tới đại diện họ Nguyễn Sĩ Thượng Đáp Nam Sách.</p>
         </div>
         <div className="coop-grid">
           {coopCards.map((c, i) => (
@@ -235,8 +253,8 @@ function Call() {
           được gìn giữ hôm nay chính là <em>món quà quý giá</em> dành cho các thế hệ mai sau.
         </blockquote>
         <div className="attrib reveal d2">
-          <b>Chuyên gia Nguyễn Văn Thịnh</b>
-          <span>Giám đốc Trung tâm UNESCO Nghiên cứu Văn hóa các Dòng họ Việt Nam</span>
+          <b>Giám đốc Nguyễn Văn Thịnh</b>
+          <span>Trung tâm UNESCO Nghiên cứu Văn hóa các Dòng họ Việt Nam</span>
         </div>
       </div>
     </section>
@@ -245,9 +263,24 @@ function Call() {
 
 /* ===== CLANS ===== */
 const clanData = [
-  { img: "anh4pham.jpg", name: "Họ Phạm", desc: "Số hóa hơn 2.000 hồ sơ thành viên với cây gia phả đa nhánh phức tạp.", delay: "" },
-  { img: "anh5nguyen.jpg", name: "Họ Nguyễn", desc: "Họ Nguyễn - Hải Phòng của Chủ tịch Taxi Én Vàng tiên phong chuyển đổi số gia phả hiện đại hóa dòng họ.", delay: " d1" },
-  { img: "anh6to.jpg", name: "Họ Tô", desc: "Câu lạc bộ Doanh Nghiệp Họ Tô Việt Nam giao lưu, trao đổi về chuyển đổi số gia phả.", delay: " d2" },
+  {
+    images: ["anh4pham.jpg", "anh3HDHP.jpg", "anh4XT.jpg"],
+    name: "Họ Phạm",
+    desc: "Số hóa hơn 2.000 hồ sơ thành viên với cây gia phả đa nhánh phức tạp.",
+    delay: "",
+  },
+  {
+    images: ["anh5HoN.jpg", "anh5nguyen.jpg", "anh6HoN.png"],
+    name: "Họ Nguyễn tiên phong chuyển đổi số gia phả hiện đại hóa dòng họ.",
+    desc: "Họ Nguyễn - Hải Phòng của Chủ tịch Taxi Én Vàng tiên phong chuyển đổi số gia phả hiện đại hóa dòng họ.",
+    delay: " d1",
+  },
+  {
+    images: ["anh6to.jpg", "anh7HoTo.jpg"],
+    name: "Họ Tô",
+    desc: "Câu lạc bộ Doanh Nghiệp Họ Tô Việt Nam giao lưu, trao đổi về chuyển đổi số gia phả.",
+    delay: " d2",
+  },
 ];
 
 function Clans() {
@@ -263,7 +296,7 @@ function Clans() {
           {clanData.map((c, i) => (
             <div key={i} className={`clan-card reveal${c.delay}`}>
               <div className="clan-photo">
-                <img src={img(c.img)} alt={c.name} />
+                <Slideshow images={c.images} alt={c.name} />
               </div>
               <div className="clan-body">
                 <h3>{c.name}</h3>
@@ -279,11 +312,13 @@ function Clans() {
 
 /* ===== PRESS ===== */
 const pressData = [
-  { img: "anh1.jpg", title: "Công Ty Cổ Phần Sáng Kiến Hưng Gia Hợp Tác Với Trung Tâm UNESCO Văn Hóa Gia đình và Dòng Họ Việt Nam", delay: "" },
-  { img: "anh2.jpg", title: "Chuyển đổi số gia phả - Hiện đại hóa dòng họ", delay: " d1" },
-  { img: "anh3.png", title: "Vinh danh 100 dòng họ tiên phong chuyển đổi gia phả", delay: " d2" },
-  { img: "anh4.jpg", title: "Dấu ấn chuyển đổi số gia phả tại Lễ ra mắt Sàn Giao dịch Công nghệ Hà Nội", delay: " d3" },
+  { img: "anh8UNC.jpg", title: "Công Ty Cổ Phần Sáng Kiến Hưng Gia Hợp Tác Với Trung Tâm UNESCO Văn Hóa Gia đình và Dòng Họ Việt Nam", ytLink: null, delay: "" },
+  { img: "anh2.jpg", title: "Chuyển đổi số gia phả - Hiện đại hóa dòng họ", ytLink: null, delay: " d1" },
+  { img: null, title: "Chia sẻ về gìn giữ giá trị di sản của GĐ Nguyễn Văn Thịnh TT UNESCO Nghiên cứu Văn hóa các Dòng họ Việt Nam", ytLink: "https://youtu.be/d4xpHVJmSLE?si=WzluXrjmfwD5bkIT", delay: " d2" },
+  { img: "anh4.jpg", title: "Dấu ấn chuyển đổi số gia phả tại Lễ ra mắt Sàn Giao dịch Công nghệ Hà Nội", ytLink: null, delay: " d3" },
 ];
+
+const YT_THUMB = "https://img.youtube.com/vi/d4xpHVJmSLE/hqdefault.jpg";
 
 function Press() {
   return (
@@ -291,20 +326,32 @@ function Press() {
       <div className="wrap">
         <div className="section-head reveal">
           <span className="eyebrow">Báo chí &amp; Truyền thông</span>
-          <h2>Truyền thông nói gì?</h2>
+          <h2>Nơi lan toả hành trình giữ gìn di sản số</h2>
           <div className="h2-underline" />
         </div>
         <div className="press-grid">
-          {pressData.map((p, i) => (
-            <div key={i} className={`press-card reveal${p.delay}`}>
-              <div className="press-img">
-                <img src={img(p.img)} alt={p.title} />
+          {pressData.map((p, i) =>
+            p.ytLink ? (
+              <a key={i} href={p.ytLink} target="_blank" rel="noopener noreferrer" className={`press-card press-card-yt reveal${p.delay}`}>
+                <div className="press-img">
+                  <img src={YT_THUMB} alt={p.title} />
+                  <div className="yt-play-overlay"><i className="fa-brands fa-youtube" /></div>
+                </div>
+                <div className="press-body">
+                  <h3>{p.title}</h3>
+                </div>
+              </a>
+            ) : (
+              <div key={i} className={`press-card reveal${p.delay}`}>
+                <div className="press-img">
+                  <img src={img(p.img!)} alt={p.title} />
+                </div>
+                <div className="press-body">
+                  <h3>{p.title}</h3>
+                </div>
               </div>
-              <div className="press-body">
-                <h3>{p.title}</h3>
-              </div>
-            </div>
-          ))}
+            )
+          )}
         </div>
       </div>
     </section>
@@ -333,9 +380,7 @@ function FormSection() {
       <div className="wrap">
         <div className="form-card reveal">
           <div className="form-plane"><i className="fa-solid fa-paper-plane" /></div>
-          <h2>Đăng Ký Tư Vấn Cùng</h2>
-          <p className="form-expert">Chuyên gia Nguyễn Văn Thịnh</p>
-          <p className="form-sub">Tư vấn trực tiếp — hoàn toàn miễn phí.</p>
+          <h2>Đăng ký trao đổi</h2>
           <form onSubmit={submit} noValidate>
             <div className="form-row">
               <div className="field">
@@ -349,25 +394,20 @@ function FormSection() {
             </div>
             <div className="field">
               <label>Dòng họ</label>
-              <input type="text" placeholder="Ví dụ: Dòng họ Nguyễn, Trần, Lê..." />
+              <input type="text" placeholder="Ví dụ: Dòng họ Phạm Đắc" />
             </div>
             <div className="field">
               <label>Địa chỉ / Tỉnh thành</label>
-              <input type="text" placeholder="Hà Nội, TP.HCM, Đà Nẵng..." />
-            </div>
-            <div className="field">
-              <label>Nội dung cần tư vấn</label>
-              <textarea rows={4} placeholder="Bạn muốn hỏi về dịch vụ số hóa gia phả, giá cả, quy trình thực hiện..." />
+              <input type="text" placeholder="Ví dụ: Xuân Trạch - Đông Anh - Hà Nội" />
             </div>
             <button type="submit" className="btn btn-gold" style={{ width: "100%", justifyContent: "center" }} disabled={sent}>
-              <i className="fa-solid fa-paper-plane" /> {sent ? "Đã gửi thành công!" : "Gửi đăng ký tư vấn"}
+              <i className="fa-solid fa-paper-plane" /> {sent ? "Đã gửi thành công!" : "Gửi đăng ký trao đổi"}
             </button>
             {sent && (
               <div className="form-ok show">
-                ✅ Cảm ơn bạn đã đăng ký! Chuyên gia Nguyễn Văn Thịnh sẽ liên hệ trong 24 giờ làm việc.
+                ✅ Cảm ơn bạn đã đăng ký! Chuyên gia sẽ liên hệ trong 24 giờ làm việc.
               </div>
             )}
-            <p className="form-privacy">🔒 Thông tin của bạn được bảo mật tuyệt đối theo chính sách bảo mật UNESCO.</p>
           </form>
         </div>
       </div>
@@ -393,7 +433,7 @@ function Footer() {
           </div>
           <div className="foot-col">
             <h5>Điều hướng</h5>
-            {[["home","Trang chủ"],["coop","Hợp tác UNESCO"],["clans","Dòng họ tiêu biểu"],["press","Báo chí truyền thông"],["form","Đăng ký tư vấn"]].map(([id, label]) => (
+            {[["home","Trang chủ"],["coop","Hợp tác UNESCO"],["clans","Dòng họ tiêu biểu"],["press","Báo chí truyền thông"],["form","Đăng ký trao đổi"]].map(([id, label]) => (
               <a key={id} href={`#${id}`} onClick={(e) => { e.preventDefault(); document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }); }}>{label}</a>
             ))}
           </div>
@@ -413,7 +453,7 @@ function FloatCTA({ onConsult }: { onConsult: () => void }) {
       <div className="float-av"><i className="fa-solid fa-paper-plane" /></div>
       <div className="float-info">
         <div className="float-role">Tư vấn cùng chuyên gia</div>
-        <div className="float-nm">Nguyễn Văn Thịnh</div>
+        <div className="float-nm">Nguyễn Đẵc Minh Hải</div>
       </div>
       <button className="float-btn" onClick={onConsult}>
         <i className="fa-solid fa-paper-plane" /> Tư vấn
