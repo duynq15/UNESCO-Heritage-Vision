@@ -131,7 +131,7 @@ img { max-width: 100%; display: block; }
 .photo-caption {
   position: absolute; left: 0; right: 0; bottom: 0;
   background: linear-gradient(transparent, rgba(10,61,110,.55) 40%, rgba(10,61,110,.96));
-  padding: 60px 20px 18px 80px; color: #fff;
+  padding: 60px 20px 18px; color: #fff; text-align: center;
 }
 .photo-caption .nm { font-family: 'Be Vietnam Pro', sans-serif; font-size: 1.3rem; font-weight: 700; }
 .photo-caption .ro { font-size: .78rem; color: #cfe4f1; }
