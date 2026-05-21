@@ -421,8 +421,8 @@ function Footer() {
       <div className="wrap">
         <div className="foot-grid">
           <div className="foot-brand">
-            <div className="foot-logo">UNESCO × Sáng Kiến Hưng Gia</div>
-            <p>Trung tâm UNESCO Nghiên cứu Văn hóa các Dòng họ Việt Nam đồng hành cùng Sáng Kiến Hưng Gia trong sứ mệnh số hóa gia phả và bảo tồn di sản dòng họ Việt.</p>
+            <div className="foot-logo">Gia phả Hưng Gia</div>
+            <p>Trung tâm UNESCO Nghiên cứu Văn hóa các Dòng họ Việt Nam triển khai Gia Phả Hưng Gia trong sứ mệnh số hóa gia phả và bảo tồn di sản dòng họ Việt.</p>
           </div>
           <div className="foot-col">
             <h5>Liên hệ</h5>
