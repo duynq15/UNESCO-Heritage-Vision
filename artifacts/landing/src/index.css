@@ -20,9 +20,10 @@
 html { scroll-behavior: smooth; }
 body {
   font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 17px;
   background: var(--sky-soft);
   color: var(--ink);
-  line-height: 1.65;
+  line-height: 1.75;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
@@ -269,8 +270,8 @@ footer { background: var(--unesco-navy); color: #a9c6da; padding: 48px 0 80px; }
 @keyframes floatin { from { opacity: 0; transform: translateY(30px); } }
 .float-av { width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0; background: var(--unesco); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
 .float-info { line-height: 1.2; min-width: 0; }
-.float-role { font-size: .58rem; color: var(--unesco); font-weight: 600; letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; }
-.float-nm { font-size: .84rem; font-weight: 700; color: var(--unesco-deep); white-space: nowrap; }
+.float-role { font-size: .72rem; color: var(--unesco); font-weight: 600; letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; }
+.float-nm { font-size: 1rem; font-weight: 700; color: var(--unesco-deep); white-space: nowrap; }
 .float-btn {
   display: flex; align-items: center; gap: 7px; background: var(--gold);
   color: #fff; font-weight: 700; font-size: .88rem; cursor: pointer;
