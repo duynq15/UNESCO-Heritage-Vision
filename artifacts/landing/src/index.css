@@ -104,11 +104,11 @@ img { max-width: 100%; display: block; }
 .hero h1 .blue::after {
   content: "";
   display: block;
-  height: 8px;
+  height: 4px;
   border-radius: 999px;
-  margin: 10px 0 18px;
+  margin: 8px 0 16px;
   background: radial-gradient(circle at center, #ffe680 0%, #d4af37 45%, #8b6b00 100%);
-  box-shadow: 0 0 10px rgba(255,215,0,.45);
+  box-shadow: 0 0 6px rgba(255,215,0,.35);
 }
 .h1-underline { display: none; }
 .tagline {
@@ -145,7 +145,7 @@ img { max-width: 100%; display: block; }
 .hero-seal .t { font-size: .46rem; font-weight: 700; color: var(--ink-soft); letter-spacing: .04em; text-align: center; text-transform: uppercase; line-height: 1.2; }
 
 /* HOTBAR */
-.hotbar { background: radial-gradient(ellipse at center, #1a8fd1 0%, var(--unesco) 45%, var(--unesco-deep) 100%); padding: 14px 0; }
+.hotbar { background: linear-gradient(90deg, var(--unesco), var(--unesco-deep)); padding: 14px 0; }
 .hotbar-row { display: flex; align-items: center; justify-content: center; gap: 12px; color: #fff; flex-wrap: wrap; text-align: center; }
 .hotbar-ic { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.15); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
 .hotbar-lb { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: #cfe4f1; font-weight: 600; }
