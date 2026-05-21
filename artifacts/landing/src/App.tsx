@@ -226,7 +226,6 @@ function Coop() {
         <div className="section-head reveal">
           <span className="eyebrow">Câu chuyện thành công</span>
           <h2>Unesco triển khai Gia Phả Hưng Gia</h2>
-          <p>Sáng 3/4/2026 — Giám đốc Trung tâm UNESCO Nguyễn Văn Thịnh và Giám đốc SKHG trao Gia Phả tới đại diện họ Nguyễn Sĩ Thượng Đáp Nam Sách.</p>
         </div>
         <div className="coop-grid">
           {coopCards.map((c, i) => (
@@ -271,8 +270,8 @@ const clanData = [
   },
   {
     images: ["anh5HoN.jpg", "anh5nguyen.jpg", "anh6HoN.png"],
-    name: "Họ Nguyễn tiên phong chuyển đổi số gia phả hiện đại hóa dòng họ.",
-    desc: "Họ Nguyễn - Hải Phòng của Chủ tịch Taxi Én Vàng tiên phong chuyển đổi số gia phả hiện đại hóa dòng họ.",
+    name: "Họ Nguyễn",
+    desc: "Tiên phong chuyển đổi số gia phả hiện đại hóa dòng họ.",
     delay: " d1",
   },
   {
@@ -311,14 +310,14 @@ function Clans() {
 }
 
 /* ===== PRESS ===== */
-const pressData = [
-  { img: "anh8UNC.jpg", title: "Công Ty Cổ Phần Sáng Kiến Hưng Gia Hợp Tác Với Trung Tâm UNESCO Văn Hóa Gia đình và Dòng Họ Việt Nam", ytLink: null, delay: "" },
-  { img: "anh2.jpg", title: "Chuyển đổi số gia phả - Hiện đại hóa dòng họ", ytLink: null, delay: " d1" },
-  { img: null, title: "Chia sẻ về gìn giữ giá trị di sản của GĐ Nguyễn Văn Thịnh TT UNESCO Nghiên cứu Văn hóa các Dòng họ Việt Nam", ytLink: "https://youtu.be/d4xpHVJmSLE?si=WzluXrjmfwD5bkIT", delay: " d2" },
-  { img: "anh4.jpg", title: "Dấu ấn chuyển đổi số gia phả tại Lễ ra mắt Sàn Giao dịch Công nghệ Hà Nội", ytLink: null, delay: " d3" },
-];
-
 const YT_THUMB = "https://img.youtube.com/vi/d4xpHVJmSLE/hqdefault.jpg";
+
+const pressData = [
+  { img: "anh8UNC.jpg", title: "Công Ty Cổ Phần Sáng Kiến Hưng Gia Hợp Tác Với Trung Tâm UNESCO Văn Hóa Gia đình và Dòng Họ Việt Nam", ytLink: null as string | null, ytThumb: null as string | null, delay: "" },
+  { img: "anh2.jpg", title: "Chuyển đổi số gia phả - Hiện đại hóa dòng họ", ytLink: null as string | null, ytThumb: null as string | null, delay: " d1" },
+  { img: null as string | null, title: "Chia sẻ về gìn giữ giá trị di sản của GĐ Nguyễn Văn Thịnh TT UNESCO Nghiên cứu Văn hóa các Dòng họ Việt Nam", ytLink: "https://youtu.be/d4xpHVJmSLE?si=WzluXrjmfwD5bkIT", ytThumb: null as string | null, delay: " d2" },
+  { img: null as string | null, title: "Phát biểu về tổ chức, cố vấn và GĐ TT UNESCO Nghiên cứu văn hoá các dòng họ Việt Nam", ytLink: "https://youtu.be/d4xpHVJmSLE?si=37DLIrVLPtmLCLX4", ytThumb: "AXT2.png", delay: " d3" },
+];
 
 function Press() {
   return (
@@ -334,7 +333,7 @@ function Press() {
             p.ytLink ? (
               <a key={i} href={p.ytLink} target="_blank" rel="noopener noreferrer" className={`press-card press-card-yt reveal${p.delay}`}>
                 <div className="press-img">
-                  <img src={YT_THUMB} alt={p.title} />
+                  <img src={p.ytThumb ? img(p.ytThumb) : YT_THUMB} alt={p.title} />
                   <div className="yt-play-overlay"><i className="fa-brands fa-youtube" /></div>
                 </div>
                 <div className="press-body">
